@@ -1,0 +1,67 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WHERE IS CHLOE?</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+    .wrap {
+      height: 100%;
+      display: grid;
+      place-items: center;
+    }
+    /* The entire “site” is just the animation */
+    #screen {
+      max-width: min(92vw, 520px);
+      max-height: 92vh;
+      user-select: none;
+      -webkit-user-drag: none;
+      cursor: default;
+      display: block;
+    }
+
+    /* Optional: subtle overlay to sell “broken/tor/CRT” vibe */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.03),
+        rgba(255,255,255,0.03) 1px,
+        rgba(0,0,0,0.00) 2px,
+        rgba(0,0,0,0.00) 4px
+      );
+      opacity: 0.12;
+      mix-blend-mode: overlay;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <img id="screen" src="where_is_chloe_start_blink.gif" alt="WHERE IS CHLOE?">
+  </div>
+
+  <script>
+    // Make the page feel “dead”: swallow interactions.
+    const block = (e) => { e.preventDefault(); e.stopPropagation(); return false; };
+
+    [
+      "click","dblclick","mousedown","mouseup","pointerdown","pointerup",
+      "touchstart","touchend","keydown","keyup",
+      "contextmenu","dragstart","selectstart"
+    ].forEach(evt =>
+      document.addEventListener(evt, block, { capture: true, passive: false })
+    );
+  </script>
+</body>
+</html>
